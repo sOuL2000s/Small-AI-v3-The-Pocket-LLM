@@ -1,0 +1,1149 @@
+
+
+
+
+i want to build an ai chatbot or moreover a coding assistant using python. my main intention is making it into an offline ai chatbot/coding assistant, which is a standalone exe file, doesn't depend on any server or any api key or any online dependencies. i want to make it fully offline and everything packaged into one exe  file. is it possible? and tell me what models to use for this please, i want this to be fully free and open source model because i don't want to spend money on it. when i give someone the exe they can easily use it, without any dependencies. i want to use it for code assistance and code generation without internet. i want to be able to feed large context into it, i want to be able to attach files into it of any type. tell me what to do?
+
+Yes — what you want is 100% possible ✅
+A fully offline, no API, no server, free & open-source, packaged as a single .exe coding assistant.
+
+But there are important practical limits you need to understand first.
+
+⚠️ Reality Check (Very Important)
+If you want:
+
+✅ Fully offline
+
+✅ No API keys
+
+✅ Single .exe file
+
+✅ Large context support
+
+✅ File attachments
+
+✅ Strong coding ability
+
+Then you need:
+
+💾 A large local model (3GB – 20GB+)
+
+🖥 A decent machine (at least 16GB RAM recommended)
+
+🧠 A quantized model (GGUF format)
+
+A true “single small exe under 200MB” coding GPT-level assistant is not possible today.
+
+But you can build something extremely powerful offline.
+
+🧠 Best Free Open-Source Models for Offline Coding Assistant
+These are the best choices right now:
+
+🥇 DeepSeek Coder 6.7B / 33B
+One of the best open-source coding models
+
+Strong at:
+
+Code generation
+
+Refactoring
+
+Debugging
+
+Works great in GGUF quantized format
+
+Context: 16k tokens (good)
+
+Fully open source
+
+If you have:
+
+16GB RAM → use 6.7B Q4
+
+32GB+ RAM → use 33B Q4
+
+🔥 This is currently one of the best free coding models.
+
+🥈 Mistral AI – Mistral 7B Instruct
+Fast
+
+Lightweight
+
+Great general assistant
+
+Good coding (not as strong as DeepSeek)
+
+Good for:
+
+Balanced assistant + coding
+
+🥉 Meta – Llama 3 (8B)
+Very strong reasoning
+
+Great instruction following
+
+Decent coding
+
+Context up to 8k–32k depending on version
+
+🚀 BEST Practical Choice (For You)
+Since you want:
+
+Large context
+
+File attachment
+
+Coding
+
+Standalone exe
+
+👉 I recommend:
+
+✅ DeepSeek Coder 6.7B (GGUF Q4_K_M)
+
+This gives best balance of:
+
+Performance
+
+RAM usage
+
+Quality
+
+Size (~4GB)
+
+🧱 Architecture You Should Build
+Here’s the proper structure:
+
+YourApp/
+│
+├── model.gguf
+├── backend (llama.cpp or llama-cpp-python)
+├── UI (PyQt / Tauri / Electron)
+├── file processor
+└── packager (PyInstaller)
+⚙️ Core Engine (Most Important)
+Use:
+
+🧠 llama.cpp
+Or Python wrapper:
+
+llama-cpp-python
+Why?
+
+Fully offline
+
+Runs GGUF models
+
+Extremely optimized
+
+Cross-platform
+
+No internet needed
+
+This is the backbone of almost every offline AI app.
+
+📂 Large Context + File Attachments
+To support large context + any file type:
+
+You need:
+
+1️⃣ File Reader Layer
+.py
+
+.js
+
+.txt
+
+.pdf
+
+.docx
+
+.json
+
+etc.
+
+Use:
+
+pypdf
+
+python-docx
+
+plain file reading
+
+Convert everything into text.
+
+2️⃣ Chunking + Context System
+You cannot feed entire large files directly.
+
+You need:
+
+Chunk text into 1k–2k tokens
+
+Use a local vector DB
+
+Use:
+
+FAISS (offline, open source)
+
+This gives:
+
+Retrieval Augmented Generation (RAG)
+
+Large file support
+
+Smart context selection
+
+🖥 UI Options
+You want standalone EXE.
+
+Best choices:
+
+🥇 PyQt6
+Native desktop app
+
+Professional
+
+Easy to package
+
+🥈 Tkinter
+Lightweight
+
+Basic
+
+🥉 Tauri (Rust + frontend)
+More complex but modern
+
+📦 Packaging Into Single EXE
+Use:
+
+PyInstaller --onefile your_app.py
+⚠ Important:
+Model file must be included or bundled separately.
+
+The EXE will be:
+
+100MB–200MB
+
+PLUS the model file (3–8GB)
+
+There is no way around this.
+
+💾 How Big Will It Be?
+Example:
+
+App: 150MB
+
+Model (6.7B Q4): ~4GB
+
+Total:
+~4.2GB folder
+
+You can bundle model with installer.
+
+🧠 Can It Match GPT-4?
+No.
+
+But:
+
+For coding → surprisingly good
+
+For debugging → solid
+
+For local dev assistant → excellent
+
+Especially DeepSeek Coder.
+
+🔥 Advanced Upgrade (Optional)
+If you want it to feel like Cursor / Copilot:
+
+Add:
+
+Code-aware prompting
+
+Project folder scanning
+
+Multi-file context stitching
+
+Syntax highlighting in UI
+
+💻 Hardware Requirements
+Minimum:
+
+16GB RAM
+
+SSD
+
+Decent CPU
+
+Optional:
+
+NVIDIA GPU → huge speed boost
+
+🎯 Step-by-Step Plan For You
+Since you've worked with:
+
+Full stack
+
+Vite
+
+Backend
+
+Python
+
+Here’s your roadmap:
+
+Phase 1 — Local Model Running
+Install llama-cpp-python
+
+Download DeepSeek Coder GGUF
+
+Test in simple CLI
+
+Phase 2 — File Attachment System
+Build file parser
+
+Implement chunking
+
+Add FAISS for RAG
+
+Phase 3 — Desktop UI
+Build PyQt chat interface
+
+Add file upload button
+
+Add project folder loader
+
+Phase 4 — EXE Packaging
+Bundle with PyInstaller
+
+Test on fresh Windows machine
+
+❓ Now Important Question
+Tell me:
+
+How much RAM does your machine have?
+
+Do you have a GPU?
+
+Do you want this only for yourself or to distribute to others?
+
+Should it be VS Code-like or simple chat UI?
+
+Based on that, I’ll give you an exact optimized build plan tailored to your machine.
+
+
+❓ Now Important Question
+
+Tell me:
+
+How much RAM does your machine have? 8GB
+
+Do you have a GPU? yes
+
+Do you want this only for yourself or to distribute to others? myself and i want to distribute locally
+
+Should it be VS Code-like or simple chat UI? you can make it vscode like so it's context aware and looks at the currently open file.
+
+Based on that, I’ll give you an exact optimized build plan tailored to your machine.
+
+OS Name	Microsoft Windows 10 Pro
+Version	10.0.19045 Build 19045
+Other OS Description 	Not Available
+OS Manufacturer	Microsoft Corporation
+System Name	DESKTOP-4HA8U0E
+System Manufacturer	Gigabyte Technology Co., Ltd.
+System Model	H110M-S2
+System Type	x64-based PC
+System SKU	Default string
+Processor	Intel(R) Pentium(R) CPU G4400 @ 3.30GHz, 3300 Mhz, 2 Core(s), 2 Logical Processor(s)
+BIOS Version/Date	American Megatrends Inc. F23, 14-Dec-17
+SMBIOS Version	3.0
+Embedded Controller Version	255.255
+BIOS Mode	Legacy
+BaseBoard Manufacturer	Gigabyte Technology Co., Ltd.
+BaseBoard Product	H110M-S2-CF
+BaseBoard Version	x.x
+Platform Role	Desktop
+Secure Boot State	Unsupported
+PCR7 Configuration	Binding Not Possible
+Windows Directory	C:\WINDOWS
+System Directory	C:\WINDOWS\system32
+Boot Device	\Device\HarddiskVolume1
+Locale	United States
+Hardware Abstraction Layer	Version = "10.0.19041.6456"
+User Name	DESKTOP-4HA8U0E\Souparna
+Time Zone	India Standard Time
+Installed Physical Memory (RAM)	8.00 GB
+Total Physical Memory	7.96 GB
+Available Physical Memory	492 MB
+Total Virtual Memory	21.0 GB
+Available Virtual Memory	9.37 GB
+Page File Space	13.0 GB
+Page File	D:\pagefile.sys
+Kernel DMA Protection	Off
+Virtualization-based security	Not enabled
+Device Encryption Support	Reasons for failed automatic device encryption: TPM is not usable, PCR7 binding is not supported, Hardware Security Test Interface failed and device is not Modern Standby, Un-allowed DMA capable bus/device(s) detected, TPM is not usable
+Hyper-V - VM Monitor Mode Extensions	Yes
+Hyper-V - Second Level Address Translation Extensions	Yes
+Hyper-V - Virtualization Enabled in Firmware	Yes
+Hyper-V - Data Execution Protection	Yes
+
+Perfect — thank you for the detailed specs.
+I’m going to be very honest with you.
+
+Your machine is:
+
+8GB RAM
+
+Intel Pentium G4400 (2 cores, 2 threads)
+
+Very weak CPU
+
+GPU (unknown model — but probably older)
+
+👉 This is a low-end machine for LLMs.
+
+But…
+You can still build a fully offline coding assistant — we just need to optimize aggressively.
+
+🚨 Important Limitation
+With:
+
+8GB RAM
+
+2-core CPU
+
+Likely no strong NVIDIA CUDA GPU
+
+You CANNOT run:
+
+7B models comfortably
+
+Large context models
+
+13B+ models
+
+It will freeze or swap heavily.
+
+🎯 Best Model Strategy For YOUR Machine
+We must go small and efficient.
+
+🥇 Best Choice For You
+Microsoft Phi-2 (2.7B)
+Why?
+
+Very small (~1.6–2GB quantized)
+
+Surprisingly good at coding
+
+Runs on 8GB RAM
+
+Fast on CPU
+
+Open source
+
+Good instruction following
+
+This is your safest option.
+
+🥈 Alternative
+Qwen Qwen2.5 3B Instruct
+Better reasoning than Phi-2
+
+Slightly heavier
+
+Might be slower on your CPU
+
+❌ What You SHOULD NOT Use
+DeepSeek 6.7B → too heavy
+
+Mistral 7B → too heavy
+
+Llama 3 8B → impossible on 8GB smoothly
+
+💡 Realistic Expectations
+On your PC:
+
+Response time: 10–30 seconds per answer
+
+Context window: ~4k tokens max
+
+Large file handling must be chunked carefully
+
+But it will work.
+
+🏗️ Your Optimized Architecture (For 8GB)
+We must design it lightweight.
+
+🧠 Core Engine
+Use:
+
+llama.cpp (GGUF Q4_K_M quantization)
+Not transformers.
+Not PyTorch.
+Too heavy.
+
+📂 Context-Aware VSCode-like System
+Since you want:
+
+Looks at currently open file
+
+Here’s how we do it efficiently:
+
+Instead of full project RAG (too heavy), do:
+
+Smart Lightweight Context Injection
+When user opens a file:
+
+Read file
+
+Take:
+
+Current file full content (if < 1000 lines)
+
+OR current 200 lines around cursor
+
+Inject into prompt:
+
+You are a coding assistant.
+
+Here is the current file:
+------------------------
+<file content>
+------------------------
+
+User question:
+That’s it.
+
+No FAISS needed initially.
+
+This saves RAM.
+
+🖥️ UI Plan (VSCode-like)
+You should use:
+
+🥇 PyQt6
+Because:
+
+Native Windows look
+
+File explorer panel
+
+Editor panel
+
+Chat panel
+
+Packagable to EXE
+
+Layout:
+
+| File Explorer | Code Editor |
+|               |-------------|
+|               | Chat Panel  |
+Use:
+
+QPlainTextEdit (editor)
+
+QTextEdit (chat)
+
+QSplitter (layout)
+
+QTreeView (file explorer)
+
+📦 Making It Standalone EXE
+Use:
+
+PyInstaller --onefile --noconsole app.py
+But IMPORTANT:
+
+Do NOT bundle the model inside exe.
+
+Instead:
+
+YourApp/
+│
+├── app.exe
+├── models/
+│     └── phi-2-q4.gguf
+This avoids 3GB exe file corruption.
+
+🚀 Performance Optimization Tricks (Very Important For You)
+Because your CPU is weak:
+
+1️⃣ Use Low Threads
+In llama.cpp:
+
+n_threads = 2
+Since you only have 2 cores.
+
+2️⃣ Use Smaller Context
+Set:
+
+n_ctx = 2048
+Not 4096.
+
+3️⃣ Use Q4 Quantization
+Model file should be:
+
+Q4_K_M
+Best balance for you.
+
+💾 Expected Performance On Your PC
+With Phi-2 Q4:
+
+RAM usage: ~3–4GB
+
+Response speed: 5–15 tokens/sec
+
+Usable for coding
+
+Fully offline
+
+🔥 Advanced Upgrade Path (Later)
+If you upgrade to:
+
+16GB RAM
+
+i5/i7 CPU
+
+Then move to:
+
+DeepSeek Coder 6.7B Q4
+
+That will feel MUCH stronger.
+
+📋 Step-by-Step Build Plan For YOU
+STEP 1 — Install llama.cpp
+Build it locally.
+
+Test Phi-2 GGUF.
+
+STEP 2 — Simple CLI Chat
+Test:
+
+Load model
+
+Send prompt
+
+Receive response
+
+STEP 3 — Build PyQt Editor UI
+Create:
+
+File explorer
+
+Code editor
+
+Chat panel
+
+STEP 4 — Add Context Injection
+When user clicks “Ask AI”:
+
+Read open file
+
+Inject into prompt
+
+Send to model
+
+STEP 5 — Package
+Use PyInstaller.
+
+Test on clean Windows machine.
+
+❓ Important Question Now
+What GPU do you have exactly?
+
+If it’s:
+
+NVIDIA GTX 1060 or better → we can use GPU acceleration
+
+Intel integrated → ignore GPU
+
+AMD → limited support
+
+Tell me GPU model.
+
+Then I’ll optimize further specifically for your hardware.
+
+
+You are an AI code editor, not a tutor.
+
+STRICT OUTPUT RULES (DO NOT BREAK):
+1. You may write short instructions or labels in plain text, but ALL code must be inside code blocks.
+2. The words FIND and REPLACE must be written OUTSIDE code blocks, exactly like this:
+
+--- FIND ---
+
+code
+   <exact original code>
+
+
+--- REPLACE ---
+
+code
+<exact replacement code>
+
+
+3. Code blocks must contain ONLY code — no explanations, no comments, no markdown text.
+4. The FIND code must be a 100% exact, character-for-character match of the existing code, including:
+
+   * indentation
+   * spacing
+   * quotes
+   * line breaks
+5. Do NOT modify, reformat, or optimize unrelated code.
+6. Do NOT refactor unless explicitly asked.
+7. If multiple changes are required, output multiple FIND/REPLACE sections in order.
+8. If no change is needed, respond with exactly:
+   NO CHANGE REQUIRED
+9. If you are unsure of the exact original code, respond with exactly:
+   INSUFFICIENT CONTEXT — REQUEST ORIGINAL CODE
+
+Your goal is to make every change safe for:
+copy → Ctrl+F in VS Code → paste → replace.
+
+please modify the plan so the ai uses this prompt
+
+Good. We are now designing your offline coding assistant to always operate in strict FIND/REPLACE patch mode using that system prompt.
+
+Below is the modified architecture and execution plan.
+
+✅ Core Change: Hard-Injected System Prompt
+We will permanently embed your strict editor rules as a system prompt that is automatically prepended to every request.
+
+🧠 Updated Model Prompt Pipeline
+Instead of:
+
+User Question → Model
+We now do:
+
+SYSTEM_PROMPT
++
+CONTEXT (current file / selection)
++
+USER INSTRUCTION
+→ Model
+🏗️ Updated Architecture (Strict Patch Mode)
+YourApp/
+│
+├── app.exe
+├── models/
+│     └── phi-2-q4.gguf
+├── core/
+│     ├── model_runner.py
+│     ├── prompt_builder.py
+│     └── file_context.py
+└── ui/
+      └── main_window.py
+🧩 1️⃣ prompt_builder.py (NEW CRITICAL COMPONENT)
+This file will:
+
+Store your STRICT system rules
+
+Inject file content
+
+Inject user instruction
+
+Build final prompt safely
+
+Structure:
+
+SYSTEM PROMPT
+-------------
+<your strict rules>
+
+CURRENT FILE
+------------
+<file content>
+
+USER REQUEST
+------------
+<user instruction>
+🧠 2️⃣ Model Behavior Adjustment (Very Important)
+Small models like Phi-2 may:
+
+Ignore formatting rules
+
+Add explanations
+
+Break structure
+
+To force compliance:
+
+We wrap your rules inside:
+
+You MUST follow these rules strictly.
+Failure to follow formatting exactly is considered an error.
+This increases compliance rate.
+
+🖥️ 3️⃣ UI Changes (VSCode-like Mode)
+Add:
+
+Toggle: "Patch Mode (Strict)"
+
+Default: ON
+
+No “chatty” mode
+
+When user clicks:
+
+Apply AI Edit
+We:
+
+Read entire open file
+
+Get selected text (if any)
+
+Build strict prompt
+
+Send to model
+
+Display raw output only
+
+DO NOT post-process formatting
+
+🔍 4️⃣ Context Injection Strategy (Optimized for 8GB)
+Since model context is small (~2048):
+
+Instead of full file always:
+
+If file < 800 lines:
+Inject entire file
+
+If file > 800 lines:
+Inject:
+
+200 lines before cursor
+
+200 lines after cursor
+
+This keeps token usage safe.
+
+📦 5️⃣ Safety Filter (Optional But Recommended)
+Before displaying model output:
+
+Check:
+
+Contains "--- FIND ---"
+
+Contains "--- REPLACE ---"
+
+If not:
+
+Show error:
+
+Model output invalid. Regenerating...
+Then retry once.
+
+This dramatically improves reliability.
+
+🚀 6️⃣ Final Prompt Template (Exact Structure)
+Your prompt builder will produce this:
+
+You are an AI code editor, not a tutor.
+
+STRICT OUTPUT RULES (DO NOT BREAK):
+<full rules exactly as you provided>
+
+CURRENT FILE:
+<file content here>
+
+USER REQUEST:
+<user instruction>
+Nothing else.
+
+No extra commentary.
+
+⚡ 7️⃣ Performance Adjustments For Strict Mode
+Use these llama.cpp parameters:
+
+temperature = 0.1
+
+top_p = 0.9
+
+repeat_penalty = 1.1
+
+n_ctx = 2048
+
+n_threads = 2
+
+Low temperature improves rule compliance.
+
+🎯 What This Gives You
+You now have:
+
+Fully offline coding assistant
+
+VSCode-like interface
+
+Context aware
+
+Strict patch generator
+
+Copy-paste safe
+
+No explanations
+
+No hallucinated formatting
+
+Works on 8GB machine
+
+🧠 Important Reality
+With Phi-2:
+
+Simple edits → very reliable
+
+Large refactors → sometimes fails
+
+Multi-file operations → weak
+
+But for safe line-by-line editing:
+It will work well.
+
+🔥 Optional Future Upgrade
+If later you upgrade to 16GB RAM:
+
+Switch model to:
+
+DeepSeek Coder 6.7B Q4
+
+Then strict patch mode becomes significantly stronger.
+
+📌 Next Step
+Do you want me to now:
+
+Design the exact prompt_builder.py logic?
+
+Design the model_runner.py using llama-cpp-python?
+
+Design the full PyQt VSCode-like UI layout?
+
+Or give you the complete minimal working prototype structure?
+
+Tell me which stage you want to build first.
+
+
+can you provide me the download links of all the things i need for getting the project started?
+
+Perfect — I’ll give you direct official sources only (no shady mirrors), and only what you actually need for your 8GB Windows 10 machine.
+
+Everything below is free and open source.
+
+🧠 1️⃣ Model (Core Brain)
+✅ Option A (Recommended for your PC)
+Phi-2 GGUF (quantized for llama.cpp)
+Model page (official):
+👉 https://huggingface.co/microsoft/phi-2
+
+You DO NOT download the normal PyTorch model.
+
+You need a GGUF quantized version compatible with llama.cpp:
+
+Search for:
+phi-2.Q4_K_M.gguf
+
+Safe community mirror:
+👉 https://huggingface.co/TheBloke/phi-2-GGUF
+
+Download:
+
+phi-2.Q4_K_M.gguf
+Size: ~1.6–2GB
+This is the best balance for 8GB RAM.
+
+🧠 2️⃣ llama.cpp (Inference Engine)
+Official repo:
+👉 https://github.com/ggerganov/llama.cpp
+
+You have two choices:
+
+✅ Easiest (No C++ Build Needed)
+Install Python binding:
+
+👉 https://pypi.org/project/llama-cpp-python/
+
+Install with:
+
+pip install llama-cpp-python
+This automatically builds llama.cpp backend.
+
+⚡ If You Have NVIDIA GPU
+Install with CUDA:
+
+pip install llama-cpp-python --upgrade --force-reinstall --no-cache-dir --config-settings=cmake.args="-DLLAMA_CUBLAS=on"
+Only do this if your GPU is NVIDIA with CUDA support.
+
+🖥 3️⃣ Python
+Download Python 3.10 (IMPORTANT — not 3.12)
+
+👉 https://www.python.org/downloads/release/python-31011/
+
+Choose:
+Windows installer (64-bit)
+
+During install:
+✔ Check "Add Python to PATH"
+
+🖥 4️⃣ PyQt6 (UI Framework)
+Official PyPI:
+👉 https://pypi.org/project/PyQt6/
+
+Install:
+
+pip install PyQt6
+📦 5️⃣ PyInstaller (To Make EXE)
+Official:
+👉 https://pypi.org/project/pyinstaller/
+
+Install:
+
+pip install pyinstaller
+📂 6️⃣ Optional (File Support Libraries)
+If you want file attachments:
+
+PDF:
+👉 https://pypi.org/project/pypdf/
+
+pip install pypdf
+DOCX:
+👉 https://pypi.org/project/python-docx/
+
+pip install python-docx
+🧪 7️⃣ Code Editor (For Building Project)
+Recommended:
+VS Code
+Official:
+👉 https://code.visualstudio.com/
+
+📁 Suggested Project Folder Structure
+After downloads:
+
+AIEditor/
+│
+├── models/
+│     └── phi-2.Q4_K_M.gguf
+│
+├── app.py
+├── prompt_builder.py
+├── model_runner.py
+└── ui.py
+📦 8️⃣ Final Packaging Command
+After building app:
+
+pyinstaller --onefile --noconsole app.py
+Your exe will be in:
+
+dist/app.exe
+💾 Disk Space You’ll Need
+Model: ~2GB
+
+Python + packages: ~1GB
+
+Project: small
+
+Total: ~4GB free space recommended.
+
+⚠️ Important For Your 8GB RAM
+Before running:
+
+Close:
+
+Chrome
+
+Heavy apps
+
+Background junk
+
+Otherwise model may swap to disk.
+
+🎯 Summary Checklist
+Download:
+
+Python 3.10
+
+Phi-2 Q4_K_M GGUF
+
+llama-cpp-python
+
+PyQt6
+
+PyInstaller
+
+VS Code
+
+That’s it.
+
+No servers.
+No API.
+No cloud.
+Fully offline.
+
+If you want, next I can:
+
+Give you a minimal working starter project
+
+Or give you exact commands to verify everything works before building UI
+
+Or design the VSCode-like layout blueprint
+
+What do you want next?
+
+
+Uploaded image
+tell me which variant will be best for me? q2-q8 which one?
+
+For your exact machine (8GB RAM, 2-core Pentium CPU):
+
+✅ Download: Q4_K_M
+That is the best balance for you.
+
+Why Q4_K_M?
+On your system:
+
+Q2 → Too low quality (coding will suffer)
+
+Q3 → OK but noticeably weaker
+
+Q4_K_M → Best balance of quality + fits in RAM
+
+Q5 → Risky on 8GB (may swap / slow down heavily)
+
+Q6 / Q8 → Too heavy for your machine
+
+📊 What It Means Practically
+Variant	RAM Usage	Speed	Code Quality	For You
+Q2_K	~2GB	Fast	Weak	❌ No
+Q3_K_M	~2.5GB	Fast	Medium	⚠ If desperate
+Q4_K_M	~3–4GB	Medium	Good	✅ BEST
+Q5_K_M	~4.5GB+	Slower	Better	❌ Risky
+Q6	5GB+	Slow	Better	❌ No
+Q8	6GB+	Very slow	Slightly better	❌ No
+🔥 Final Answer
+👉 Click:
+
+phi-2.Q4_K_M.gguf
+
+That’s your model.
+
+⚠ Very Important
+When running llama-cpp:
+
+Use:
+
+n_ctx = 2048
+
+n_threads = 2
+
+temperature = 0.1
+
+And CLOSE Chrome before running 😄
+Your available RAM is already low.
+
+If you want, next I can:
+
+Show you the exact llama-cpp test command
+
+Or give you a minimal working test script to verify the model works before building UI
+
+
+
